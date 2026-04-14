@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "yyyyyy",
+      "email": "tambi.sonal@gmail.com",
+      "role": "COACH"
+    },
+    {
+      "id": 2,
+      "name": "Pratik",
+      "email": "omprakashtambi2@gmail.com",
+      "role": "STUDENT"
+    }
+  ],
+  "batches": [
+    {
+      "id": 1,
+      "coachId": 1,
+      "batchName": "hjgjggt",
+      "joinCode": "L3_Zq412"
+    },
+    {
+      "id": 2,
+      "coachId": 1,
+      "batchName": "Pratik's Batch",
+      "joinCode": "lRtv-VSh"
+    }
+  ],
+  "enrollments": [],
+  "homeworks": [],
+  "attendances": [],
+  "submissions": [],
+  "settings": []
+}

@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Role {
+  COACH
+  STUDENT
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  name        String
+  email       String       @unique
+  role        Role
+  batches     Batch[]      @relation("CoachBatches")
+  homeworks   Homework[]
+  enrolls     Enrollment[]
+  attendances Attendance[]
+  submissions Submission[]
+}
+
+model Batch {
+  id          Int          @id @default(autoincrement())
+  coach       User         @relation("CoachBatches", fields: [coachId], references: [id])
+  coachId     Int
+  batchName   String
+  joinCode    String       @unique
+  enrolls     Enrollment[]
+  attendances Attendance[]
+  homeworks   Homework[]
+}
+
+model Enrollment {
+  id        Int   @id @default(autoincrement())
+  batch     Batch @relation(fields: [batchId], references: [id])
+  batchId   Int
+  student   User  @relation(fields: [studentId], references: [id])
+  studentId Int
+
+  @@unique([batchId, studentId])
+}
+
+model Attendance {
+  id        Int      @id @default(autoincrement())
+  batch     Batch    @relation(fields: [batchId], references: [id])
+  batchId   Int
+  student   User     @relation(fields: [studentId], references: [id])
+  studentId Int
+  date      DateTime
+  status    String
+
+  @@unique([batchId, studentId, date])
+}
+
+model Homework {
+  id           Int          @id @default(autoincrement())
+  batch        Batch        @relation(fields: [batchId], references: [id])
+  batchId      Int
+  coach        User         @relation(fields: [coachId], references: [id])
+  coachId      Int
+  initialFen   String
+  solutionPgn  String
+  instructions String?
+  submissions  Submission[]
+}
+
+model Submission {
+  id              Int      @id @default(autoincrement())
+  homework        Homework @relation(fields: [homeworkId], references: [id])
+  homeworkId      Int
+  student         User     @relation(fields: [studentId], references: [id])
+  studentId       Int
+  status          String
+  studentMovesPgn String
+  createdAt       DateTime @default(now())
+}
